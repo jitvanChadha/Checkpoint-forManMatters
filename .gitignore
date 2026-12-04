@@ -1,3 +1,5 @@
 .vercel
 .DS_Store
 Thumbs.db
+# personal notes (mention customers by name), keep out of the public repo
+how-checkpoint-solves-it.txt

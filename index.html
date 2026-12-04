@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checkpoint · is your minoxidil actually working?</title>
-<meta name="description" content="Checkpoint: a concept prototype that counts hairs in a scalp close-up, compares Day 0 with a later day, and sets a review date with your doctor. Built for the Mosaic Fellowship by Jitvan Chadha.">
+<meta name="description" content="Checkpoint: a concept prototype that gives minoxidil users a real Day 0 photo, a review date and a clear definition of not working, with an in-browser hair count as supporting evidence. Built for the Mosaic Fellowship by Jitvan Chadha.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FEF5E6">
 <meta property="og:title" content="Checkpoint · is your minoxidil actually working?">
@@ -347,6 +347,23 @@
   .verdict.is-empty .v-delta { opacity: .35; }
   .cmp-foot { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
   .cmp-foot .fine { margin: 0; }
+  /* Photo guide: dialog with a Day 0 and a later example at the right magnification */
+  .guide { width: min(760px, calc(100vw - 32px)); max-height: calc(100svh - 32px); border: 0; border-radius: 22px; padding: clamp(22px, 3vw, 34px); background: var(--bg); color: var(--brand); box-shadow: 0 30px 80px rgba(1, 52, 128, .35); }
+  .guide::backdrop { background: rgba(1, 52, 128, .55); }
+  .guide h3 { margin: 0 44px 6px 0; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+  .guide h3 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; }
+  .guide > p { margin: 0 0 20px; font-size: 16px; line-height: 1.45; color: rgba(1, 52, 128, .8); }
+  .guide-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .guide figure { margin: 0; }
+  .guide figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+  .guide figcaption { margin-top: 10px; font-size: 14.5px; line-height: 1.4; }
+  .guide figcaption .chip { font-size: 13px; margin-bottom: 6px; }
+  .guide ul { margin: 20px 0 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.45; }
+  .guide li { margin-bottom: 6px; }
+  .guide .fine { margin: 14px 0 0; }
+  .guide-x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  .guide-x:focus-visible, #cmpGuide:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
+  @media (max-width: 560px) { .guide-pair { grid-template-columns: 1fr 1fr; gap: 10px; } .guide figcaption { font-size: 13px; } }
   @media (max-width: 899px) { .cmp { grid-template-columns: minmax(0, 1fr); } }
 
   /* ---- How it works ---- */
@@ -829,7 +846,7 @@
 
     <!-- Phones only: the rest of the hero card, then the treatment timeline as a strip of days -->
     <div class="m-hero m-only">
-      <p>Take a Day 0 photo today. Checkpoint counts what changes, and your doctor reviews it on the date you agree.</p>
+      <p>Take a Day 0 photo before your first dose. Your doctor sets a review date and what counts as working, and on that date you both look.</p>
       <a class="btn" href="#compare">Start your Day 0</a>
     </div>
     <div class="m-days m-only">
@@ -850,11 +867,11 @@
       <span class="w-shadow" aria-hidden="true"></span>
       <span class="w-tag wordmark" aria-label="Checkpoint">CHeCKPOINT</span>
       <h2 id="widgetTitle">see what’s <em>c</em>hanging</h2>
-      <p>Every check-in is compared with your Day 0 photo, and a close-up gets its hairs counted. On the date you agreed, your doctor sees all of it.</p>
+      <p>Checkpoint gives you a real before photo and a real date to judge it by. Every check-in lines up with your Day 0, and your doctor makes the call.</p>
       <ul>
-        <li data-tag="every photo"><span><strong>Is anything changing?</strong> Every photo is matched against your Day 0.</span></li>
-        <li data-tag="weeks 2 to 8"><span><strong>Is it just shedding?</strong> Weeks 2 to 8 are marked as the shedding window.</span></li>
-        <li data-tag="review date"><span><strong>When will I know?</strong> On the review date your doctor picks with you.</span></li>
+        <li data-tag="day 0"><span><strong>Do I have a real before?</strong> You take it before the first dose, with an outline to line up every later photo.</span></li>
+        <li data-tag="review date"><span><strong>When will I know?</strong> On one review date your doctor sets, not four timelines from four people.</span></li>
+        <li data-tag="agreed up front"><span><strong>What if it isn’t working?</strong> You and your doctor agree on what that looks like before you start.</span></li>
       </ul>
       <a class="w-btn" href="#compare" style="text-decoration:none">Start your Day 0</a>
       <img class="w-ba" src="images/before-after.webp" alt="Illustration: a thinning crown before, and fuller hair after" width="900" height="716" loading="lazy">
@@ -868,7 +885,7 @@
       <div>
         <span class="chip">see the change</span>
         <h2 class="sec-title" id="counterTitle">count it, <em>d</em>on’t guess it</h2>
-        <p class="sec-lede">The model looks at a magnified close-up of your scalp and counts every strand coming out of it, including short new ones. Take one on Day 0 and another at each check-in: if new hairs are growing in, the number goes up. It works best on short hair, where strands don’t cross and pile on top of each other.</p>
+        <p class="sec-lede">The hair count is extra evidence for your review, not the verdict. The model looks at a magnified close-up of your scalp and counts every strand, including short new ones. It works best on short hair, where strands don’t cross and pile on top of each other. A typical close-up has about 40 hairs, so being 6 off is roughly a 14% error. That’s about the size of the change minoxidil usually makes, which is why your doctor reads the count alongside your photos.</p>
         <ul class="stats">
           <li><b>±6</b><span>hairs off on average, tested on 33 close-ups it never saw in training (1,432 hairs, from the same public dataset). It tends to undercount on dense patches.</span></li>
           <li><b>0.97</b><span>correlation with counts made by a person, so when there are more hairs, it sees more</span></li>
@@ -922,7 +939,7 @@
         </div>
         <div class="qa">
           <h4 class="qa-q">How do I see if it’s going up?</h4>
-          <p class="qa-a">Take a close-up of the same spot on Day 0 and again at each check-in. Compare shows the change as a percentage. If the change is within the counting error, it says about the same.</p>
+          <p class="qa-a">Pick a spot you can find again, like two finger-widths behind your hairline on the parting. Take two or three close-ups there on Day 0 and at each check-in. Moving a few millimetres changes the count, so more photos give a steadier number. If the change is within the counting error, Compare says it’s too close to call.</p>
         </div>
       </div>
     </div>
@@ -932,7 +949,7 @@
   <section class="sec" id="compare" aria-labelledby="compareTitle">
     <span class="chip">compare</span>
     <h2 class="sec-title" id="compareTitle">is it going <em>u</em>p?</h2>
-    <p class="sec-lede">Add a close-up from Day 0 and one from a later day, both taken at the same spot on your scalp. The model counts the hairs in each and tells you if the count went up. Short hair gives the most reliable comparison.</p>
+    <p class="sec-lede">Add a close-up from Day 0 and one from a later day, both taken at the same spot on your scalp. The model counts the hairs in each. Real changes are often small, so many results will come back too close to call. When that happens, your doctor decides using your photos.</p>
     <div class="cmp">
       <div class="slot" data-slot="0">
         <div class="slot-head"><span class="chip">day 0</span></div>
@@ -940,7 +957,7 @@
         <div class="slot-foot"><span class="slot-count" aria-live="polite"></span><label class="btn ghost upload" style="padding:9px 15px;font-size:14px">Upload<input type="file" accept="image/*" aria-label="Upload your Day 0 close-up"></label></div>
       </div>
       <div class="verdict is-empty" id="verdict" aria-live="polite">
-        <span class="v-label">Change in hair</span>
+        <span class="v-label">Change in hair count</span>
         <span class="v-delta">–</span>
         <span class="v-word">Add both close-ups</span>
         <span class="v-sub">Use the same spot and a similar distance for both photos.</span>
@@ -953,34 +970,51 @@
     </div>
     <div class="cmp-foot">
       <button class="btn ghost" type="button" id="cmpSamples" style="padding:11px 18px;font-size:15px">Try with sample images</button>
-      <p class="fine">A change of 12 hairs or fewer (or under 20% on dense close-ups) could just be the model miscounting, so we call it about the same. This compares hair counts in two photos. Whether your treatment is working is a question for your doctor.</p>
+      <button class="btn ghost" type="button" id="cmpGuide" aria-haspopup="dialog" style="padding:11px 18px;font-size:15px">Guide</button>
+      <p class="fine">A change of 12 hairs or fewer (or under 20% on dense close-ups) could just be the model miscounting or a slightly different spot, so we call it too close to call. A higher count backs up what your photos show, but it doesn’t prove the treatment is working. That’s your doctor’s call.</p>
     </div>
+    <dialog class="guide" id="guide" aria-labelledby="guideTitle">
+      <button class="guide-x" type="button" aria-label="Close the guide">×</button>
+      <h3 id="guideTitle">how close your photos <em>should</em> be</h3>
+      <p>Both photos need to be this zoomed in: a patch of scalp about 1 cm wide, where each hair looks like a thick strand and you can see where it comes out of the skin.</p>
+      <div class="guide-pair">
+        <figure><img src="images/guide-day0.webp" alt="Magnified scalp close-up with about 17 thick hairs and their roots visible" width="480" height="480" loading="lazy"><figcaption><span class="chip">day 0</span><br>Before your first dose. One small patch, filling the frame.</figcaption></figure>
+        <figure><img src="images/guide-later.webp" alt="Magnified scalp close-up of a denser patch, about 40 hairs with roots visible" width="480" height="480" loading="lazy"><figcaption><span class="chip">later</span><br>The same patch, with the same lens and distance. Only the hair should change.</figcaption></figure>
+      </div>
+      <ul>
+        <li>Use a clip-on macro lens (20x or more) or a dermoscope. A normal phone camera can’t get this close.</li>
+        <li>Pick a spot you can find again, like two finger-widths behind your hairline on the parting.</li>
+        <li>Whole-head or selfie photos won’t work. The counter can’t see single hairs in them.</li>
+      </ul>
+      <p class="fine">Example close-ups from “How many hairs do you have 2” by Mobal Mobal (Roboflow Universe, CC BY 4.0). They show two different scalps, not one person’s before and after.</p>
+    </dialog>
   </section>
 
   <!-- ================= How it works ================= -->
   <section class="sec" id="how" aria-labelledby="howTitle">
     <span class="chip">how it works</span>
     <h2 class="sec-title" id="howTitle">four checkpoints over <em>s</em>ix months</h2>
-    <p class="sec-lede">Minoxidil takes months to work, and the first few weeks can look worse. Checkpoint is built around that timeline. In this prototype, the hair counter and the compare tool work; the rest of the plan below is still a design.</p>
+    <p class="sec-lede">Minoxidil takes months to work, and the first few weeks can look worse. Checkpoint is built around that timeline. In this prototype, the hair counter and the compare tool work. The guided photos, reminders and doctor review below are still a design.</p>
     <ol class="steps">
-      <li class="step"><span class="chip">day 0</span><h3>Take your baseline</h3><p>You take a guided photo of your hairline, plus a close-up if you want a hair count. Every later photo is compared with this one.</p></li>
+      <li class="step"><span class="chip">day 0</span><h3>Take your baseline</h3><p>Before your first dose, you take overhead photos of your crown and hairline, lined up with an on-screen outline, plus a close-up for the hair count. Your doctor sets the review date and what counts as not working.</p></li>
       <li class="step"><span class="chip">weeks 2 to 8</span><h3>Ride out the shedding</h3><p>A lot of people shed more in the first weeks. The timeline marks this stretch so you know it’s expected.</p></li>
-      <li class="step"><span class="chip">day 120</span><h3>Check in</h3><p>Take a matched photo and a close-up for the hair count, then answer a few quick questions about how it’s going.</p></li>
-      <li class="step"><span class="chip">day 180</span><h3>Doctor review</h3><p>On the date you set together, your doctor looks at every check-in and you decide what to do next.</p></li>
+      <li class="step"><span class="chip">day 120</span><h3>Check in</h3><p>Take the same photos with the same outline, plus two or three close-ups of the same spot, then answer a few quick questions about how it’s going.</p></li>
+      <li class="step"><span class="chip">day 180</span><h3>Doctor review</h3><p>On the date you set together, your doctor compares every check-in with Day 0. The photos lead and the count backs them up. You decide together whether to continue, change or stop.</p></li>
     </ol>
-    <p class="steps-note">Checkpoint only reports what your photos show. Whether it’s working is your doctor’s call.</p>
+    <p class="steps-note">Checkpoint keeps the record. Your doctor makes the call.</p>
   </section>
 
   <!-- ================= Why it matters ================= -->
   <section class="sec" id="why" aria-labelledby="whyTitle">
     <span class="chip">why it matters</span>
     <h2 class="sec-title" id="whyTitle">people can’t <em>t</em>ell if it’s working</h2>
-    <p class="sec-lede">We spoke to five Man Matters customers and read Reddit threads about their minoxidil. Most of them said some version of the same thing.</p>
+    <p class="sec-lede">We spoke to five Man Matters customers, three of them on minoxidil, and read Reddit threads about it. The same three gaps came up again and again: no before photo, no date to judge by, and no idea what “not working” would look like.</p>
     <div class="quotes">
       <figure class="quote"><p>“I want somebody to write, if X is not there by month six, stop. A number.”</p><cite>Minoxidil customer, day 126</cite></figure>
       <figure class="quote"><p>“Month three, month five, month eight, same sentence. … Like nobody was counting.”</p><cite>Minoxidil customer, month 8</cite></figure>
       <figure class="quote"><p>“The app reminds me to reorder… It has never once asked me how my hair is.”</p><cite>Minoxidil customer, day 126</cite></figure>
     </div>
+    <p class="steps-note">How we’d know it works: give half of new customers a Day 0 photo and a review date, leave the other half as they are, and compare how many are still on treatment at months 4 to 6.</p>
   </section>
 
   <!-- ================= Facts to know before you start (from the Man Matters Reddit AMA) ================= -->
@@ -1035,7 +1069,7 @@
   <section class="sec cta" id="start" aria-labelledby="startTitle">
     <span class="chip">ready when you are</span>
     <h2 class="sec-title" id="startTitle">start with <span class="hl-static"><em>d</em>ay 0</span></h2>
-    <p class="sec-lede">Take one photo today. Your doctor sets a review date, and when it comes you’ll both see what changed.</p>
+    <p class="sec-lede">Take your photos before your first dose. Your doctor sets a review date and what counts as working, and when the date comes you’ll both see what changed.</p>
     <a class="btn" href="#compare">Add your Day 0 close-up</a>
   </section>
 
@@ -1294,8 +1328,13 @@
             if (v > 0) mask[p] = 1;
           }
         });
-        return { count: keep.length, mask: mask, P: P, ms: ms };
+        var conf = keep.length ? keep.reduce(function (t, b) { return t + b.sc; }, 0) / keep.length : 0;
+        return { count: keep.length, conf: conf, mask: mask, P: P, ms: ms };
       }
+      // Whole-head photos, normal selfies etc. aren't what the model was trained on: it finds only a
+      // handful of low-confidence 'hairs' (2-3 at ~0.3 vs 20-70 at ~0.4-0.5 on real close-ups).
+      function notCloseup(r) { return r.count < 10 && r.conf < 0.4; }
+      var NOT_CLOSEUP = 'This doesn’t look like a magnified close-up. The counter only works on macro shots of the scalp, so it can’t count this photo.';
       // one inference at a time; reuse results for the same image
       function run(src) {
         if (cache.has(src)) return cache.get(src);
@@ -1326,6 +1365,7 @@
           var out = await run(src);
           if (current !== src) return;                                  // a newer pick took over
           draw(out.im, out.r);
+          if (notCloseup(out.r)) { rModel.textContent = '–'; rDiff.textContent = '–'; status.textContent = NOT_CLOSEUP; return; }
           rModel.textContent = out.r.count;
           rDiff.textContent = human == null ? '–' : (out.r.count - human > 0 ? '+' : '') + (out.r.count - human);
           status.textContent = 'Counted in ' + out.r.ms + ' ms';
@@ -1361,9 +1401,21 @@
         fileToSquare(f, function (src) { select(-1); show(src, null); }, function (e) { status.textContent = e.message; });
       });
 
+      // ---------- Photo guide dialog ----------
+      var gDlg = document.getElementById('guide'), gBtn = document.getElementById('cmpGuide');
+      if (gDlg && gBtn && gDlg.showModal) {
+        gBtn.addEventListener('click', function () { gDlg.showModal(); });
+        gDlg.querySelector('.guide-x').addEventListener('click', function () { gDlg.close(); });
+        gDlg.addEventListener('click', function (e) {                // click on the backdrop, outside the box
+          var r = gDlg.getBoundingClientRect();
+          if (e.target === gDlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) gDlg.close();
+        });
+        gDlg.addEventListener('close', function () { gBtn.focus(); });
+      }
+
       // ---------- Compare: Day 0 vs a later day ----------
       // Each per-photo count is off by ~6 hairs on average (held-out test), so a difference of
-      // 12 or fewer is treated as "about the same" rather than a real change.
+      // 12 or fewer is treated as "too close to call" rather than a real change.
       var BAND = 12;   // floor; denser close-ups get a wider band (errors reached ~20 hairs above 80)
       function band(a, b) { return Math.max(BAND, Math.round(0.2 * Math.max(a, b))); }
       var slotEls = Array.prototype.slice.call(document.querySelectorAll('.slot'));
@@ -1378,19 +1430,24 @@
       }
       function updateVerdict() {
         var a = slots[0], b = slots[1], day = Math.max(1, parseInt(dayIn.value, 10) || 0);
+        if (a.bad || b.bad) {
+          setVerdict('Change in hair count', '–', 'can’t compare these', 'The counter only works on magnified close-ups of the scalp. Whole-head photos are for your doctor to compare by eye.', true);
+          return;
+        }
         if (a.count == null || b.count == null) {
           var busy = (a.src && a.count == null) || (b.src && b.count == null);
-          setVerdict('Change in hair', '–', busy ? 'Counting…' : 'Add both close-ups', 'Use the same spot and a similar distance for both photos.', true);
+          setVerdict('Change in hair count', '–', busy ? 'Counting…' : 'Add both close-ups', 'Use the same spot and a similar distance for both photos.', true);
           return;
         }
         // Headline number is the percentage change; the hair counts go in the line underneath
         var d = b.count - a.count, pct = a.count ? Math.round(100 * d / a.count) : null;
         var pctTxt = pct == null ? '–' : (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct) + '%';
-        var sub = 'From ' + a.count + ' to ' + b.count + ' hairs by day ' + day + '.';
+        var sub = 'Day 0 compared with day ' + day + '.';
         var bw = band(a.count, b.count);
-        if (d > bw) setVerdict('Change in hair', pctTxt, '<span class="chip">more hair</span> than on Day 0', sub, false);
-        else if (d < -bw) setVerdict('Change in hair', pctTxt, 'less hair than on Day 0', sub + ' Show this to your doctor.', false);
-        else setVerdict('Change in hair', pctTxt, 'about the same', sub + ' A change this small could be the model miscounting.', true);
+        var L = 'Change in hair count';
+        if (d > bw) setVerdict(L, pctTxt, '<span class="chip">more hairs</span> than on Day 0', sub + ' This backs up your photos. Your doctor makes the call.', false);
+        else if (d < -bw) setVerdict(L, pctTxt, 'fewer hairs than on Day 0', sub + (day <= 56 ? ' Shedding is common in the first 8 weeks, so a drop this early is expected.' : ' Bring this to your review.'), false);
+        else setVerdict(L, pctTxt, 'too close to call', sub + ' A change this small could be miscounting or a slightly different spot. Your doctor will go by your photos.', true);
       }
       function loadSlot(i, src, note) {
         var el = slotEls[i], cv = el.querySelector('canvas'), cnt = el.querySelector('.slot-count');
@@ -1401,9 +1458,16 @@
         loadImg(src).then(function (im) { if (slots[i].src === src) drawOn(cv, im); }).catch(function () {});
         run(src).then(function (out) {
           if (slots[i].src !== src) return;                            // replaced while counting
+          if (notCloseup(out.r)) {                                      // whole-head shot etc.: don't invent a count
+            drawOn(cv, out.im);
+            slots[i].bad = true;
+            cnt.textContent = 'Not a close-up';
+            updateVerdict();
+            return;
+          }
           drawOn(cv, out.im, out.r);
           slots[i].count = out.r.count;
-          cnt.innerHTML = '<b>' + out.r.count + '</b>hairs' + (note ? ' · ' + note : '');
+          cnt.textContent = note ? 'Sample' : '';                       // per-photo counts aren't shown, only the change
           updateVerdict();
         }).catch(function (e) {
           if (slots[i].src !== src) return;
